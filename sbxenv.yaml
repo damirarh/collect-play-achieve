@@ -10,6 +10,7 @@ env:
   UseArtifactsOutput: "true"
   ArtifactsPath: /home/agent/.cache/collect-play-achieve/artifacts
   npm_config_store_dir: /home/agent/.cache/pnpm/store
+  COPILOT_MODEL: fusion
 
 ports:
   - sandbox: 8080
