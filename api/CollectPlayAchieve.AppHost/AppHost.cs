@@ -3,15 +3,15 @@ using Microsoft.Extensions.Configuration;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
-var api = builder.AddProject<Projects.Api>("api").WithExternalHttpEndpoints();
+var api = builder
+    .AddDotnetProject("api", "../CollectPlayAchieve.Api/CollectPlayAchieve.Api.csproj")
+    .WithExternalHttpEndpoints();
 
-#pragma warning disable ASPIREJAVASCRIPT001
 var web = builder
     .AddViteApp("web", "../../web")
     .WithPnpm()
     .PublishAsPackageScript()
     .WithExternalHttpEndpoints();
-#pragma warning restore ASPIREJAVASCRIPT001
 
 var gateway = builder
     .AddYarp("gateway")
