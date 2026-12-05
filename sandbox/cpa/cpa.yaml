@@ -56,6 +56,16 @@ capabilities:
               fi
           user: "0"
           description: Add tool environment to interactive and non-interactive sandbox shells
+        - command:
+            - bash
+            - -c
+            - |
+              set -euo pipefail
+              export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=0
+              dotnet --info > /dev/null
+              aspire --version
+          user: "1000"
+          description: Verify .NET and Aspire can load ICU in the composed sandbox
   - type: com.docker.sandbox/agent-context@1
     config:
       contentFile: ./context.md

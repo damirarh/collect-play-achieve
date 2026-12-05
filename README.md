@@ -98,11 +98,14 @@ Normal local Aspire launch profiles are unchanged.
 Tools persist across sandbox restarts. To change the mixin, create a sandbox
 with a new name, for example `sbx env run --name collect-play-achieve-new ./sbxenv.yaml`;
 reattaching does not update an existing sandbox's kit.
+The mixin uses a Debian 13 build base matching the Copilot workload, so its ICU
+runtime libraries are included in the composed sandbox. Sandbox creation checks
+that .NET and Aspire can start with ICU-backed globalization.
 
 Tool defaults are in `sandbox/cpa/cpa.yaml`. Keep the Node default aligned
 with `web/.node-version`, pnpm compatible with `web/pnpm-lock.yaml`, and Aspire
 aligned with the AppHost SDK. The SDK default follows the latest stable .NET
-10.0 channel when the installation layer is rebuilt; cached builds retain
+11.0 channel when the installation layer is rebuilt; cached builds retain
 their previously resolved SDK.
 
 Validate the source kit with `sbx kit validate ./sandbox/cpa` (requires the

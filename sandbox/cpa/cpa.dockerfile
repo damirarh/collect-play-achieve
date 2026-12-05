@@ -1,4 +1,4 @@
-FROM docker.io/sbx/shell-docker-image:latest
+FROM debian:trixie-slim
 
 ARG DOTNET_CHANNEL
 ARG NODE_VERSION
@@ -9,7 +9,7 @@ ARG TARGETARCH
 USER root
 
 RUN apt-get update -qq && apt-get install -y --no-install-recommends \
-    ca-certificates curl xz-utils libicu-dev libssl-dev libgssapi-krb5-2 zlib1g \
+    ca-certificates curl xz-utils libatomic1 libicu-dev libssl-dev libgssapi-krb5-2 zlib1g \
     && apt-get clean
 
 COPY install.sh /usr/local/share/collect-play-achieve/install.sh
