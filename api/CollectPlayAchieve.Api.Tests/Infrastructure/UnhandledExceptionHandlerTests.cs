@@ -1,4 +1,3 @@
-using System.Collections.Concurrent;
 using System.Net;
 using System.Text.Json;
 using CollectPlayAchieve.Api.Features.Auth;
@@ -25,13 +24,13 @@ internal sealed class UnhandledExceptionHandlerTests : ApiTestBase
         bool post
     )
     {
-        var logs = new CapturingLoggerProvider();
+        var logs = Mock.Logger<UnhandledExceptionHandler>();
         await using var factory = Factory.WithWebHostBuilder(builder =>
         {
             builder.UseEnvironment(environment);
-            builder.ConfigureLogging(logging => logging.AddProvider(logs));
             builder.ConfigureTestServices(services =>
             {
+                services.AddSingleton<ILogger<UnhandledExceptionHandler>>(logs);
                 services.Replace(
                     ServiceDescriptor.Scoped<IQueryHandler<InitStatusQuery, InitStatusResponse>>(
                         _ => new FailingQueryHandler()
@@ -104,31 +103,4 @@ internal sealed class UnhandledExceptionHandlerTests : ApiTestBase
     }
 
     private sealed class PrivateTestException() : Exception(Secret);
-
-    private sealed class CapturingLoggerProvider : ILoggerProvider
-    {
-        public ConcurrentQueue<LogEntry> Entries { get; } = new();
-
-        public ILogger CreateLogger(string categoryName) => new CapturingLogger(Entries);
-
-        public void Dispose() { }
-    }
-
-    private sealed record LogEntry(string Message, Exception? Exception);
-
-    private sealed class CapturingLogger(ConcurrentQueue<LogEntry> entries) : ILogger
-    {
-        public IDisposable? BeginScope<TState>(TState state)
-            where TState : notnull => null;
-
-        public bool IsEnabled(LogLevel logLevel) => true;
-
-        public void Log<TState>(
-            LogLevel logLevel,
-            EventId eventId,
-            TState state,
-            Exception? exception,
-            Func<TState, Exception?, string> formatter
-        ) => entries.Enqueue(new LogEntry(formatter(state, exception), exception));
-    }
 }

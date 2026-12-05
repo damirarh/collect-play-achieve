@@ -34,7 +34,10 @@ internal static class ServiceCollectionExtensions
                     classes =>
                         classes
                             .AssignableTo(assignableTo)
-                            .Where(type => type.DeclaringType != typeof(ValidationDecorator)),
+                            .Where(type =>
+                                type.DeclaringType != typeof(ValidationDecorator)
+                                && type.DeclaringType != typeof(LoggingDecorator)
+                            ),
                     publicOnly: false
                 )
                 .AsImplementedInterfaces()
@@ -56,6 +59,22 @@ internal static class ServiceCollectionExtensions
             services.TryDecorate(
                 typeof(IQueryHandler<,>),
                 typeof(ValidationDecorator.QueryHandler<,>)
+            );
+        }
+
+        public void AddLoggingDecorators()
+        {
+            services.TryDecorate(
+                typeof(ICommandHandler<>),
+                typeof(LoggingDecorator.CommandBaseHandler<>)
+            );
+            services.TryDecorate(
+                typeof(ICommandHandler<,>),
+                typeof(LoggingDecorator.CommandHandler<,>)
+            );
+            services.TryDecorate(
+                typeof(IQueryHandler<,>),
+                typeof(LoggingDecorator.QueryHandler<,>)
             );
         }
     }

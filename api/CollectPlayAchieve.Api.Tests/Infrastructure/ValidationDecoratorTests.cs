@@ -4,10 +4,10 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace CollectPlayAchieve.Api.Tests.Infrastructure;
 
-internal sealed class ValidationDecoratorTests
+internal sealed class ValidationDecoratorTests : DecoratorTestsBase
 {
     [Test]
-    [MethodDataSource(nameof(HandleMethodTestData))]
+    [MethodDataSource(typeof(DecoratorTestsBase), nameof(HandleMethodTestData))]
     public async Task InvalidRequest_AggregatesFieldErrors_WithoutInvokingHandler(
         Func<IServiceProvider, TestRequest, CancellationToken, Task<Result>> handleFunc
     )
@@ -22,13 +22,9 @@ internal sealed class ValidationDecoratorTests
         second.RuleFor(request => request.Username).NotNull().WithMessage("Username rejected.");
         second.RuleFor(request => request.Password).NotNull().WithMessage("Password is required.");
         var handler = new TestHandler();
-        await using var services = CreateServices(handler, first, second);
+        await using var services = CreateServices(handler, null, first, second);
 
-        var result = await handleFunc(
-            services,
-            new TestRequest(null, null),
-            CancellationToken.None
-        );
+        var result = await handleFunc(services, new TestRequest(null), CancellationToken.None);
 
         await Assert.That(result.IsFailure).IsTrue();
         await Assert.That(result.Error.Type).IsEqualTo(ErrorType.Validation);
@@ -53,7 +49,7 @@ internal sealed class ValidationDecoratorTests
     [Test]
     [MatrixDataSource]
     public async Task ValidRequest_WithOrWithoutValidators_PreservesInnerResultAndCancellation(
-        [MatrixMethod<ValidationDecoratorTests>(nameof(HandleMethodMatrixData))]
+        [MatrixMethod<DecoratorTestsBase>(nameof(HandleMethodMatrixData))]
             Func<IServiceProvider, TestRequest, CancellationToken, Task<Result>> handleFunc,
         [Matrix(false, true)] bool withValidator,
         [Matrix(false, true)] bool innerFailure
@@ -73,7 +69,7 @@ internal sealed class ValidationDecoratorTests
                     return Task.FromResult(true);
                 }
             );
-        await using var services = CreateServices(handler, withValidator ? [validator] : []);
+        await using var services = CreateServices(handler, null, withValidator ? [validator] : []);
 
         var result = await handleFunc(services, request, cancellation.Token);
 
@@ -88,7 +84,7 @@ internal sealed class ValidationDecoratorTests
     }
 
     [Test]
-    [MethodDataSource(nameof(HandleMethodTestData))]
+    [MethodDataSource(typeof(DecoratorTestsBase), nameof(HandleMethodTestData))]
     public async Task ValidatorException_PropagatesWithoutInvokingHandler(
         Func<IServiceProvider, TestRequest, CancellationToken, Task<Result>> handleFunc
     )
@@ -98,7 +94,7 @@ internal sealed class ValidationDecoratorTests
         validator
             .RuleFor(request => request.Username)
             .MustAsync((_, _) => throw new InvalidOperationException("Validator failed."));
-        await using var services = CreateServices(handler, validator);
+        await using var services = CreateServices(handler, null, validator);
 
         await AssertValidatorException(services, handleFunc);
         await Assert.That(handler.Calls).IsEqualTo(0);
@@ -124,7 +120,7 @@ internal sealed class ValidationDecoratorTests
     }
 
     [Test]
-    [MethodDataSource(nameof(HandleMethodTestData))]
+    [MethodDataSource(typeof(DecoratorTestsBase), nameof(HandleMethodTestData))]
     public async Task CancelledValidation_PropagatesWithoutInvokingHandler(
         Func<IServiceProvider, TestRequest, CancellationToken, Task<Result>> handleFunc
     )
@@ -134,7 +130,7 @@ internal sealed class ValidationDecoratorTests
         var handler = new TestHandler();
         var validator = new InlineValidator<TestRequest>();
         validator.RuleFor(request => request.Username).NotNull();
-        await using var services = CreateServices(handler, validator);
+        await using var services = CreateServices(handler, null, validator);
 
         await AssertCancelledValidation(services, cancellation.Token, handleFunc);
         await Assert.That(handler.Calls).IsEqualTo(0);
@@ -159,90 +155,19 @@ internal sealed class ValidationDecoratorTests
         }
     }
 
-    private static ServiceProvider CreateServices(
-        TestHandler handler,
-        params IValidator<TestRequest>[] validators
-    )
+    [Test]
+    public async Task HandlerScanning_ExcludesDecoratorClasses()
     {
         var services = new ServiceCollection();
-        services.AddScoped<ICommandHandler<TestRequest>>(_ => handler);
-        services.AddScoped<ICommandHandler<TestRequest, string>>(_ => handler);
-        services.AddScoped<IQueryHandler<TestRequest, string>>(_ => handler);
-        foreach (var validator in validators)
-        {
-            services.AddScoped<IValidator<TestRequest>>(_ => validator);
-        }
+        services.Scan(scan => scan.FromAssemblyOf<ICommand>().AddHandlerClasses());
 
-        services.Decorate(
-            typeof(ICommandHandler<>),
-            typeof(ValidationDecorator.CommandBaseHandler<>)
-        );
-        services.Decorate(
-            typeof(ICommandHandler<,>),
-            typeof(ValidationDecorator.CommandHandler<,>)
-        );
-        services.Decorate(typeof(IQueryHandler<,>), typeof(ValidationDecorator.QueryHandler<,>));
-        return services.BuildServiceProvider();
+        await Assert
+            .That(services)
+            .DoesNotContain(descriptor =>
+                descriptor.ImplementationType?.DeclaringType == typeof(ValidationDecorator)
+            );
+        await Assert.That(services.Count).IsGreaterThan(0);
     }
 
-    public static IEnumerable<
-        Func<Func<IServiceProvider, TestRequest, CancellationToken, Task<Result>>>
-    > HandleMethodTestData()
-    {
-        yield return () =>
-            async (services, request, token) =>
-                await services
-                    .GetRequiredService<ICommandHandler<TestRequest>>()
-                    .Handle(request, token);
-        yield return () =>
-            async (services, request, token) =>
-                await services
-                    .GetRequiredService<ICommandHandler<TestRequest, string>>()
-                    .Handle(request, token);
-        yield return () =>
-            async (services, request, token) =>
-                await services
-                    .GetRequiredService<IQueryHandler<TestRequest, string>>()
-                    .Handle(request, token);
-    }
-
-    public static IEnumerable<
-        Func<IServiceProvider, TestRequest, CancellationToken, Task<Result>>
-    > HandleMethodMatrixData()
-    {
-        return HandleMethodTestData().Select(factory => factory());
-    }
-
-    public sealed record TestRequest(string? Username, string? Password)
-        : ICommand,
-            ICommand<string>,
-            IQuery<string>;
-
-    private sealed class TestHandler(bool fail = false)
-        : ICommandHandler<TestRequest>,
-            ICommandHandler<TestRequest, string>,
-            IQueryHandler<TestRequest, string>
-    {
-        public Result<string> Result { get; } =
-            fail ? Result<string>.Failure(TestError.Conflict) : Result<string>.Success("Handled");
-
-        public int Calls { get; private set; }
-
-        public TestRequest? Request { get; private set; }
-
-        public CancellationToken Token { get; private set; }
-
-        public Task<Result<string>> Handle(TestRequest command, CancellationToken cancellationToken)
-        {
-            Calls++;
-            Request = command;
-            Token = cancellationToken;
-            return Task.FromResult(Result);
-        }
-
-        async Task<Result> ICommandHandler<TestRequest>.Handle(
-            TestRequest command,
-            CancellationToken cancellationToken
-        ) => await Handle(command, cancellationToken);
-    }
+    private sealed class TestHandler(bool fail = false) : TestHandlerBase(fail);
 }

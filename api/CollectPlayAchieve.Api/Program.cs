@@ -28,6 +28,7 @@ builder.Services.Scan(scan =>
 );
 
 builder.Services.AddValidationDecorators();
+builder.Services.AddLoggingDecorators();
 
 var app = builder.Build();
 

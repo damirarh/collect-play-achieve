@@ -16,9 +16,10 @@
     <PackageVersion Include="Aspire.Hosting.Yarp" Version="17.0.0" />
     <PackageVersion Include="JsonAssertions.TUnit" Version="0.8.0" />
     <PackageVersion Include="Scrutor" Version="7.0.0" />
-    <PackageVersion Include="TUnit" Version="1.88.0" />
-    <PackageVersion Include="TUnit.AspNetCore" Version="1.88.0" />
-    <PackageVersion Include="TUnit.Mocks" Version="1.88.0" />
+    <PackageVersion Include="TUnit" Version="1.90.5" />
+    <PackageVersion Include="TUnit.AspNetCore" Version="1.90.5" />
+    <PackageVersion Include="TUnit.Mocks" Version="1.90.5" />
+    <PackageVersion Include="TUnit.Mocks.Logging" Version="1.90.5" />
     <PackageVersion Include="JetBrains.dotCover.Framework" Version="1.0.2" />
   </ItemGroup>
 </Project>
