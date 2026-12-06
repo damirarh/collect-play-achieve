@@ -10,16 +10,16 @@
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
-    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.JavaScript" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Yarp" Version="17.0.0" />
-    <PackageVersion Include="JsonAssertions.TUnit" Version="0.8.0" />
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.JavaScript" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Yarp" Version="17.0.1" />
+    <PackageVersion Include="JsonAssertions.TUnit" Version="0.9.0" />
     <PackageVersion Include="Scrutor" Version="7.0.0" />
-    <PackageVersion Include="TUnit" Version="1.90.5" />
-    <PackageVersion Include="TUnit.AspNetCore" Version="1.90.5" />
-    <PackageVersion Include="TUnit.Mocks" Version="1.90.5" />
-    <PackageVersion Include="TUnit.Mocks.Logging" Version="1.90.5" />
+    <PackageVersion Include="TUnit" Version="1.90.6" />
+    <PackageVersion Include="TUnit.AspNetCore" Version="1.90.6" />
+    <PackageVersion Include="TUnit.Mocks" Version="1.90.6" />
+    <PackageVersion Include="TUnit.Mocks.Logging" Version="1.90.6" />
     <PackageVersion Include="JetBrains.dotCover.Framework" Version="1.0.2" />
   </ItemGroup>
 </Project>
