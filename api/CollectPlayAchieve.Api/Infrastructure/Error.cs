@@ -33,6 +33,12 @@ internal record Error
             "An unexpected error occurred."
         );
 
+        public static readonly Error Forbidden = new(
+            ErrorType.Forbidden,
+            "Common.Forbidden",
+            "The request is forbidden."
+        );
+
         public static Error ValidationFailed(
             IReadOnlyDictionary<string, string[]> validationErrors
         ) =>
@@ -42,6 +48,21 @@ internal record Error
                 "One or more validation errors occurred.",
                 validationErrors
             );
+    }
+
+    internal static class Authentication
+    {
+        public static readonly Error InvalidCredentials = new(
+            ErrorType.Unauthorized,
+            "Authentication.InvalidCredentials",
+            "Invalid username or password."
+        );
+
+        public static readonly Error Required = new(
+            ErrorType.Unauthorized,
+            "Authentication.Required",
+            "Authentication is required."
+        );
     }
 
     internal static class Registration

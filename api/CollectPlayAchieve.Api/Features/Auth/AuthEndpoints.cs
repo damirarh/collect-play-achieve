@@ -1,0 +1,71 @@
+using System.ComponentModel;
+using CollectPlayAchieve.Api.Infrastructure;
+using JetBrains.Annotations;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+
+namespace CollectPlayAchieve.Api.Features.Auth;
+
+[UsedImplicitly]
+internal sealed class AuthEndpoints : IEndpoint
+{
+    private const string Auth = "Auth";
+
+    public void MapEndpoint(IEndpointRouteBuilder builder)
+    {
+        builder
+            .MapPost("/auth/login", Login)
+            .WithTags(Auth)
+            .WithSummary("Log in")
+            .WithDescription(
+                "Authenticates a username and password and sets a persistent authentication cookie. "
+                    + "Invalid credentials or a locked account "
+                    + "return the same error. Unexpected errors return a problem containing a traceId."
+            )
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status500InternalServerError);
+
+        builder
+            .MapPost("/auth/logout", Logout)
+            .RequireAuthorization()
+            .WithTags(Auth)
+            .WithSummary("Log out")
+            .WithDescription(
+                "Clears the current authentication cookie. Unexpected errors return a problem containing a traceId."
+            )
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status500InternalServerError);
+    }
+
+    private static async Task<IResult> Login(
+        [FromBody(EmptyBodyBehavior = EmptyBodyBehavior.Allow)] LoginRequest request,
+        ICommandHandler<LoginCommand> handler,
+        CancellationToken cancellationToken
+    )
+    {
+        // The body can be empty, despite the non-nullable OpenAPI contract.
+        // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
+        var command = new LoginCommand(request?.Username, request?.Password);
+        var result = await handler.Handle(command, cancellationToken);
+        return result.IsSuccess ? TypedResults.NoContent() : result.ToProblemDetails();
+    }
+
+    private static async Task<IResult> Logout(
+        ICommandHandler<LogoutCommand> handler,
+        CancellationToken cancellationToken
+    )
+    {
+        var result = await handler.Handle(LogoutCommand.Instance, cancellationToken);
+        return result.IsSuccess ? TypedResults.NoContent() : result.ToProblemDetails();
+    }
+
+    [UsedImplicitly]
+    [Description("Username and password for cookie authentication.")]
+    private sealed record LoginRequest(
+        [property: Description("The user's username.")] string Username,
+        [property: Description("The user's password.")] string Password
+    );
+}

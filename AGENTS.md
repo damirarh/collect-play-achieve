@@ -4,7 +4,7 @@
 
 - Build the .NET solution from the repository root: `dotnet build api/CollectPlayAchieve.slnx`.
 - Run the full app through its Aspire AppHost: `dotnet run --project api/CollectPlayAchieve.AppHost`. The SDK version is pinned in `api/global.json`.
-- Run API tests: `dotnet test api/CollectPlayAchieve.Api.Tests/CollectPlayAchieve.Api.Tests.csproj`.
+- Run API tests from `api/` so `global.json` selects Microsoft.Testing.Platform: `cd api && dotnet test CollectPlayAchieve.Api.Tests/CollectPlayAchieve.Api.Tests.csproj`. For focused runs, use `--treenode-filter`, not VSTest's `--filter`.
 - Install the repository's pre-commit hooks with `dotnet tool restore` and `dotnet husky install`.
 - Format C# with `dotnet csharpier format ./api`; check formatting with `dotnet csharpier check ./api`.
 - Frontend-only work: use Node from `web/.node-version`, then run `pnpm install --frozen-lockfile` and `pnpm dev` in `web/`.
@@ -17,6 +17,7 @@
 - The gateway forwards `/` to the web app and `/api/{**catch-all}` to the API, removing the `/api` prefix before forwarding. Keep API calls on this route when working with the integrated app.
 - `api/CollectPlayAchieve.Api/Program.cs` is the minimal ASP.NET Core host; OpenAPI is exposed only in Development.
 - The API uses vertical feature folders under `api/CollectPlayAchieve.Api/Features`. Keep feature endpoints and application types in their feature namespace.
+- Authentication and request-security behavior is documented in `docs/authentication.md`; preserve its cookie and trusted-proxy settings unless a change is requested.
 - Database configuration and migration conventions are documented in `docs/database.md`.
 - `web/` is the Nuxt application; app-level UI lives under `web/app/`. Aspire manages its Vite process when running the AppHost.
 - `bruno/` contains a separate Bruno collection for Steam Web API requests. Its environment declares the Steam API key and Steam ID as secret variables; do not put their values in collection files.
@@ -27,6 +28,8 @@
 - Endpoint classes are transport adapters. Register routes and thinly map HTTP parameters and `Result` values; do not place business logic in them.
 - Represent writes with `ICommand` or `ICommand<TResponse>` types and reads with `IQuery<TResponse>` types. Implement behavior in `ICommandHandler<...>` or `IQueryHandler<...>` classes in the feature folder.
 - Handlers, validators, and endpoint classes are discovered automatically by the Scrutor assembly scan in `Program.cs`.
+- Put each FluentValidation validator in a separate feature-local file, following the existing `*CommandValidator.cs` pattern.
+- Keep `Program.cs` focused on host composition; put feature-specific service configuration in feature-local extensions.
 - Return `Result` or `Result<T>` from handlers. Keep HTTP status and `ProblemDetails` mapping in endpoint/result infrastructure.
 
 ## Validation and errors
@@ -51,9 +54,11 @@
 - Tests use TUnit and are placed in `api/CollectPlayAchieve.Api.Tests`.
 - API test classes should derive from `ApiTestBase`. It creates an isolated temporary SQLite data directory and test web host, initializes them before each test, and disposes them afterward.
 - Use `Factory.CreateClient()` for HTTP integration tests and `Factory.Services` for application-service tests. Do not create a separate test host when `ApiTestBase` is sufficient.
+- When a client needs an explicit base address, use the shared `factory.CreateClient(string)` extension.
 - Mock dependencies with `TUnit.Mocks`. Follow the existing `*.Mock()` and `.Returns(...)` pattern.
 - Use TUnit assertions and attributes such as `[Test]`, `[Arguments(...)]`, `[Before(Test)]`, and `[After(Test)]`.
 - Add focused tests for endpoint behavior and handler behavior. Integration tests should cover success and relevant failure responses; handler tests should cover state changes and result/error mapping.
+- Reuse `MatchesProblemDetails` and `MatchesValidationProblemDetails` for problem responses.
 
 ## Repository-specific conventions
 

@@ -5,5 +5,7 @@ internal enum ErrorType
     None,
     Validation,
     Conflict,
+    Unauthorized,
+    Forbidden,
     InternalServerError,
 }

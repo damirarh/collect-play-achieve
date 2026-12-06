@@ -12,13 +12,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference
-      Include="..\CollectPlayAchieve.Api\CollectPlayAchieve.Api.csproj"
-      AspireProjectMetadataTypeName="Api"
-    />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" />
     <PackageReference Include="Aspire.Hosting.Dotnet" />
     <PackageReference Include="Aspire.Hosting.JavaScript" />

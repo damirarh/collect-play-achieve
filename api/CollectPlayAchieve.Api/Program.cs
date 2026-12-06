@@ -1,7 +1,10 @@
 using System.Runtime.CompilerServices;
 using CollectPlayAchieve.Api.Data;
+using CollectPlayAchieve.Api.Features.Auth;
 using CollectPlayAchieve.Api.Infrastructure;
 using CollectPlayAchieve.Api.Options;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 
 [assembly: InternalsVisibleTo("CollectPlayAchieve.Api.Tests")]
@@ -18,11 +21,21 @@ builder.Services.AddExceptionHandler<UnhandledExceptionHandler>();
 
 builder.Services.AddOptions<AppOptions>().BindConfiguration(AppOptions.SectionName);
 builder.Services.AddAppDbContext();
+builder.Services.AddDataProtection().PersistKeysToDbContext<AppDbContext>();
 builder
     .Services.AddIdentityCore<IdentityUser>()
     .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<AppDbContext>();
-
+    .AddEntityFrameworkStores<AppDbContext>()
+    .AddSignInManager();
+builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme).AddIdentityCookies();
+builder.Services.ConfigureAuthCookie(builder.Environment);
+builder.Services.AddAuthorization();
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    options.ForwardedHeaders =
+        ForwardedHeaders.XForwardedFor
+        | ForwardedHeaders.XForwardedProto
+        | ForwardedHeaders.XForwardedHost
+);
 builder.Services.Scan(scan =>
     scan.FromAssemblyOf<Program>().AddHandlerClasses().AddValidatorClasses().AddEndpointClasses()
 );
@@ -36,14 +49,16 @@ await app.MigrateDatabaseAsync();
 
 // Configure the HTTP request pipeline.
 app.UseExceptionHandler();
+app.UseForwardedHeaders();
 
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
-app.MapEndpoints();
-
 app.UseHttpsRedirection();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapEndpoints();
 
 await app.RunAsync();
