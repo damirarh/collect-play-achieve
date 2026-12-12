@@ -8,23 +8,23 @@
     <PackageVersion Include="JetBrains.Annotations" Version="2026.2.0" />
     <PackageVersion
       Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore"
-      Version="11.0.0"
+      Version="11.0.1"
     />
-    <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.ApiDescription.Server" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.ApiDescription.Server" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
     <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.1" />
     <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
     <PackageVersion Include="Aspire.Hosting.JavaScript" Version="17.0.1" />
     <PackageVersion Include="Aspire.Hosting.Yarp" Version="17.0.1" />
-    <PackageVersion Include="JsonAssertions.TUnit" Version="0.9.0" />
+    <PackageVersion Include="JsonAssertions.TUnit" Version="0.10.0" />
     <PackageVersion Include="Scrutor" Version="7.0.0" />
-    <PackageVersion Include="TUnit" Version="1.90.6" />
-    <PackageVersion Include="TUnit.AspNetCore" Version="1.90.6" />
-    <PackageVersion Include="TUnit.Mocks" Version="1.90.6" />
-    <PackageVersion Include="TUnit.Mocks.Logging" Version="1.90.6" />
+    <PackageVersion Include="TUnit" Version="1.92.0" />
+    <PackageVersion Include="TUnit.AspNetCore" Version="1.92.0" />
+    <PackageVersion Include="TUnit.Mocks" Version="1.92.0" />
+    <PackageVersion Include="TUnit.Mocks.Logging" Version="1.92.0" />
     <PackageVersion Include="JetBrains.dotCover.Framework" Version="1.0.2" />
   </ItemGroup>
 </Project>
