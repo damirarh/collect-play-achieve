@@ -3,7 +3,6 @@ using CollectPlayAchieve.Api.Data;
 using CollectPlayAchieve.Api.Features.Auth;
 using CollectPlayAchieve.Api.Infrastructure;
 using CollectPlayAchieve.Api.Options;
-using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 
@@ -21,7 +20,7 @@ builder.Services.AddExceptionHandler<UnhandledExceptionHandler>();
 
 builder.Services.AddOptions<AppOptions>().BindConfiguration(AppOptions.SectionName);
 builder.Services.AddAppDbContext();
-builder.Services.AddDataProtection().PersistKeysToDbContext<AppDbContext>();
+builder.Services.AddAppDataProtection();
 builder
     .Services.AddIdentityCore<IdentityUser>()
     .AddRoles<IdentityRole>()
@@ -45,7 +44,7 @@ builder.Services.AddLoggingDecorators();
 
 var app = builder.Build();
 
-await app.MigrateDatabaseAsync();
+await app.MigrateDatabaseOnStartupAsync();
 
 // Configure the HTTP request pipeline.
 app.UseExceptionHandler();

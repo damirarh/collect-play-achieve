@@ -62,6 +62,7 @@
 
 ## Repository-specific conventions
 
+- When working in Docker Sandbox, keep user-facing plans and design documents inside the repository so they are accessible from the host.
 - .NET targets version specified in `api/global.json`, enables nullable reference types and implicit usings, and treats compiler/analyzer warnings as errors. Keep package versions centralized in `api/Directory.Packages.props` and preserve projects' NuGet lock files when changing dependencies.
 - Follow existing C# formatting and organization. Format C# with CSharpier; do not hand-format generated EF migration files.
 - Follow EF Core code-first conventions in `docs/database.md`. Generate migrations for model changes and run migrations during API startup.

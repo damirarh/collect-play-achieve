@@ -18,5 +18,9 @@
 
   <ItemGroup>
     <EditorConfigFiles Remove=".editorconfig" />
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>OpenApiDocumentPath</_Parameter1>
+      <_Parameter2>$(MSBuildProjectDirectory)/../CollectPlayAchieve.Api/obj/openapi/v1.json</_Parameter2>
+    </AssemblyAttribute>
   </ItemGroup>
 </Project>

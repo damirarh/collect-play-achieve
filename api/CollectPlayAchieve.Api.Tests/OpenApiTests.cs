@@ -1,4 +1,5 @@
 using System.Net;
+using System.Reflection;
 using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
@@ -10,6 +11,36 @@ namespace CollectPlayAchieve.Api.Tests;
 
 internal sealed class OpenApiTests : ApiTestBase
 {
+    [Test]
+    public async Task BuildDocument_MatchesDevelopmentDocument()
+    {
+        var path = typeof(OpenApiTests)
+            .Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+            .Single(attribute => attribute.Key == "OpenApiDocumentPath")
+            .Value!;
+        await Assert.That(File.Exists(path)).IsTrue();
+
+        using var buildDocument = JsonDocument.Parse(await File.ReadAllTextAsync(path));
+        await using var factory = Factory.WithWebHostBuilder(builder =>
+            builder.UseEnvironment("Development")
+        );
+        using var client = factory.CreateClient();
+        using var response = await client.GetAsync("/openapi/v1.json");
+        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.OK);
+        using var developmentDocument = JsonDocument.Parse(
+            await response.Content.ReadAsStringAsync()
+        );
+
+        await Assert
+            .That(buildDocument.RootElement.GetProperty("paths"))
+            .IsEquivalentJsonTo(developmentDocument.RootElement.GetProperty("paths").GetRawText());
+        await Assert
+            .That(buildDocument.RootElement.GetProperty("components"))
+            .IsEquivalentJsonTo(
+                developmentDocument.RootElement.GetProperty("components").GetRawText()
+            );
+    }
+
     [Test]
     public async Task DevelopmentDocument_DescribesEveryApplicationOperation()
     {
