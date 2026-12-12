@@ -24,3 +24,25 @@ format-web:
 
 # formats all code
 format: format-api format-web
+
+# builds the API project
+build-api:
+    dotnet build api/CollectPlayAchieve.slnx
+
+# builds the web project
+build-web:
+    cd web && pnpm build
+
+# builds all code
+build: build-api build-web
+
+# lints OpenAPI specification
+lint-openapi: build-api
+    cd web && pnpm lint:openapi
+
+# lints web code
+lint-web:
+    cd web && pnpm lint
+
+# lints all code
+lint: lint-openapi lint-web

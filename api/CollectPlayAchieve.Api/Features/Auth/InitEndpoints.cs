@@ -15,6 +15,7 @@ internal sealed class InitEndpoints : IEndpoint
     {
         builder
             .MapGet("/init/status", GetInitStatus)
+            .WithName(nameof(GetInitStatus))
             .WithTags(InitTagName)
             .WithSummary("Get initialization status")
             .WithDescription(
@@ -25,6 +26,7 @@ internal sealed class InitEndpoints : IEndpoint
             .ProducesProblem(StatusCodes.Status500InternalServerError);
         builder
             .MapPost("/init/register", RegisterFirstUser)
+            .WithName(nameof(RegisterFirstUser))
             .WithTags(InitTagName)
             .WithSummary("Register the first user")
             .WithDescription(

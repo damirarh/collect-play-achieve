@@ -39,6 +39,40 @@ internal sealed class OpenApiTests : ApiTestBase
             .IsEquivalentJsonTo(
                 developmentDocument.RootElement.GetProperty("components").GetRawText()
             );
+        await Assert
+            .That(buildDocument.RootElement.GetProperty("info"))
+            .IsEquivalentJsonTo(developmentDocument.RootElement.GetProperty("info").GetRawText());
+        await Assert
+            .That(buildDocument.RootElement.GetProperty("servers"))
+            .IsEquivalentJsonTo(
+                developmentDocument.RootElement.GetProperty("servers").GetRawText()
+            );
+    }
+
+    [Test]
+    public async Task DevelopmentDocument_IncludesSpectralRequiredMetadata()
+    {
+        await using var factory = Factory.WithWebHostBuilder(builder =>
+            builder.UseEnvironment("Development")
+        );
+        using var client = factory.CreateClient();
+        using var response = await client.GetAsync("/openapi/v1.json");
+        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.OK);
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+
+        var root = document.RootElement;
+        var info = root.GetProperty("info");
+        await Assert
+            .That(root.GetProperty("servers")[0].GetProperty("url").GetString())
+            .IsEqualTo("/api");
+        await Assert
+            .That(info.GetProperty("description").GetString())
+            .IsEqualTo(
+                "API endpoints for Collect Play Achieve - a game collection and achievement tracker"
+            );
+        await Assert
+            .That(info.GetProperty("contact").GetProperty("url").GetString())
+            .IsEqualTo("https://github.com/damirarh/collect-play-achieve/issues");
     }
 
     [Test]
@@ -102,7 +136,45 @@ internal sealed class OpenApiTests : ApiTestBase
             requestBodies
         );
         await Assert.That(errors).IsEmpty();
-        // await Assert.That(string.Join(Environment.NewLine, errors)).IsEqualTo("");
+
+        var operationIds = EnumerateOperations(document.RootElement.GetProperty("paths"))
+            .Select(operation => operation.GetProperty("operationId").GetString())
+            .ToArray();
+        await Assert.That(operationIds).IsNotEmpty();
+        await Assert.That(operationIds).All(operationId => !string.IsNullOrWhiteSpace(operationId));
+        await Assert.That(operationIds).HasDistinctItems(StringComparer.Ordinal);
+    }
+
+    private static IEnumerable<JsonElement> EnumerateOperations(JsonElement paths)
+    {
+        foreach (var path in paths.EnumerateObject())
+        {
+            foreach (var pathItem in path.Value.EnumerateObject())
+            {
+                if (pathItem.Name == "additionalOperations")
+                {
+                    foreach (var operation in pathItem.Value.EnumerateObject())
+                    {
+                        yield return operation.Value;
+                    }
+                }
+                else if (
+                    pathItem.Name
+                    is "get"
+                        or "put"
+                        or "post"
+                        or "delete"
+                        or "options"
+                        or "head"
+                        or "patch"
+                        or "trace"
+                        or "query"
+                )
+                {
+                    yield return pathItem.Value;
+                }
+            }
+        }
     }
 
     [Test]

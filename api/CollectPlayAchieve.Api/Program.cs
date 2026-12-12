@@ -13,8 +13,10 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi(options =>
-    options.AddSchemaTransformer<ProblemDetailsSchemaTransformer>()
-);
+{
+    options.AddSchemaTransformer<ProblemDetailsSchemaTransformer>();
+    options.AddDocumentTransformer<ApiMetadataDocumentTransformer>();
+});
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<UnhandledExceptionHandler>();
 

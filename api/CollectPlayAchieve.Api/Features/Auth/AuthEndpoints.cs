@@ -15,6 +15,7 @@ internal sealed class AuthEndpoints : IEndpoint
     {
         builder
             .MapPost("/auth/login", Login)
+            .WithName(nameof(Login))
             .WithTags(Auth)
             .WithSummary("Log in")
             .WithDescription(
@@ -29,6 +30,7 @@ internal sealed class AuthEndpoints : IEndpoint
 
         builder
             .MapPost("/auth/logout", Logout)
+            .WithName(nameof(Logout))
             .RequireAuthorization()
             .WithTags(Auth)
             .WithSummary("Log out")
