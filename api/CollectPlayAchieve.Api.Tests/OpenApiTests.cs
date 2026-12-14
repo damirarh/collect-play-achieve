@@ -31,6 +31,11 @@ internal sealed class OpenApiTests : ApiTestBase
             await response.Content.ReadAsStringAsync()
         );
 
+        var buildVersion = buildDocument.RootElement.GetProperty("openapi").GetString();
+        var developmentVersion = developmentDocument.RootElement.GetProperty("openapi").GetString();
+        await Assert.That(buildVersion).StartsWith("3.1.");
+        await Assert.That(developmentVersion).StartsWith("3.1.");
+        await Assert.That(buildVersion).IsEqualTo(developmentVersion);
         await Assert
             .That(buildDocument.RootElement.GetProperty("paths"))
             .IsEquivalentJsonTo(developmentDocument.RootElement.GetProperty("paths").GetRawText());

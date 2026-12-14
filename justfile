@@ -3,7 +3,7 @@ start-sbx:
     sbx env run ./sbxenv.yaml
 
 # installs Node dependencies locally
-setup-web:
+setup-web: build-api
     cd web && pnpm install
 
 # installs Husky.NET Git hooks locally

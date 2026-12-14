@@ -14,6 +14,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi(options =>
 {
+    options.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_1;
     options.AddSchemaTransformer<ProblemDetailsSchemaTransformer>();
     options.AddDocumentTransformer<ApiMetadataDocumentTransformer>();
 });
