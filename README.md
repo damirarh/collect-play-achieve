@@ -21,10 +21,11 @@ client should use the gateway's `/api` prefix.
 ## Docker Sandbox
 
 The local [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) environment
-adds .NET 11, Node v26.13.0, pnpm 10.34.9, and Aspire CLI 17.0.0 to Copilot.
-It uses a **v3 mixin**, compatible with the `copilot` shortcut as resolved by
-`sbx` v0.51.0. Some Docker documentation still describes that shortcut as v2;
-do not combine this mixin with a v2 workload.
+adds .NET 11, Node v26.13.0, pnpm 10.34.9, Aspire CLI 17.0.0, and the
+`sbx/git-identity` kit for Git identity support. The project toolchain uses a
+**v3 mixin**, compatible with the `copilot` shortcut as resolved by `sbx`
+v0.51.0. Some Docker documentation still describes that shortcut as v2; do not
+combine this mixin with a v2 workload.
 
 From the repository root on the host:
 
@@ -41,7 +42,8 @@ Alternatively, without environment-file orchestration:
 
 ```sh
 sbx run copilot . --name collect-play-achieve \
-  --kit ./sandbox/cpa --publish 8080 --publish 15075 \
+  --kit ./sandbox/cpa --kit sbx/git-identity \
+  --publish 8080 --publish 15075 \
   --env UseArtifactsOutput=true \
   --env ArtifactsPath=/home/agent/.cache/collect-play-achieve/artifacts \
   --env npm_config_store_dir=/home/agent/.cache/pnpm/store

@@ -5,6 +5,7 @@ workspace: .
 
 kits:
   - ./sandbox/cpa
+  - sbx/git-identity
 
 env:
   UseArtifactsOutput: "true"
