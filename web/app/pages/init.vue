@@ -1,0 +1,110 @@
+<script setup lang="ts">
+const form = reactive({ username: "", password: "", confirmation: "" });
+const submitting = ref(false);
+const errors = reactive<{
+  username: string[];
+  password: string[];
+  confirmation: string;
+  general: string;
+}>({
+  username: [],
+  password: [],
+  confirmation: "",
+  general: "",
+});
+const { status } = useInitStatus();
+const { execute: registerAdmin, error: registrationError } = useApi(
+  "/init/register",
+  {
+    method: "POST",
+    body: computed(() => ({
+      username: form.username,
+      password: form.password,
+    })),
+    immediate: false,
+    server: false,
+    watch: false,
+  },
+);
+
+async function submit() {
+  if (submitting.value) return;
+  errors.username = [];
+  errors.password = [];
+  errors.confirmation = "";
+  errors.general = "";
+
+  if (form.password !== form.confirmation) {
+    errors.confirmation = "Passwords do not match.";
+    return;
+  }
+
+  submitting.value = true;
+  await registerAdmin();
+  if (registrationError.value) {
+    const problem = registrationError.value.data;
+    if (isValidationProblemDetails(problem)) {
+      errors.username = problem.errors?.username ?? [];
+      errors.password = problem.errors?.password ?? [];
+    }
+    errors.general = isProblemDetails(problem) ? (problem.detail ?? "") : "";
+    if (!errors.username.length && !errors.password.length && !errors.general) {
+      errors.general = "Registration failed. Please try again.";
+    }
+    submitting.value = false;
+    return;
+  }
+
+  status.value = "unavailable";
+  try {
+    await navigateTo("/login", { replace: true });
+  } finally {
+    submitting.value = false;
+  }
+}
+</script>
+
+<template>
+  <main>
+    <h1>Register administrator</h1>
+    <form @submit.prevent="submit">
+      <UFormField
+        label="Username"
+        name="username"
+        :error="!!errors.username.length"
+      >
+        <UInput v-model="form.username" autocomplete="username" />
+        <template v-if="errors.username.length" #error>
+          <FormFieldErrors :messages="errors.username" />
+        </template>
+      </UFormField>
+      <UFormField
+        label="Password"
+        name="password"
+        :error="!!errors.password.length"
+      >
+        <UInput
+          v-model="form.password"
+          type="password"
+          autocomplete="new-password"
+        />
+        <template v-if="errors.password.length" #error>
+          <FormFieldErrors :messages="errors.password" />
+        </template>
+      </UFormField>
+      <UFormField
+        label="Confirm password"
+        name="confirmation"
+        :error="errors.confirmation"
+      >
+        <UInput
+          v-model="form.confirmation"
+          type="password"
+          autocomplete="new-password"
+        />
+      </UFormField>
+      <p v-if="errors.general" role="alert">{{ errors.general }}</p>
+      <UButton type="submit" :loading="submitting"> Register </UButton>
+    </form>
+  </main>
+</template>

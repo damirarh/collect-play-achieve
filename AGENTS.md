@@ -9,7 +9,7 @@
 - Format C# with `dotnet csharpier format ./api`; check formatting with `dotnet csharpier check ./api`.
 - Frontend-only work: use Node from `web/.node-version`, then run `pnpm install --frozen-lockfile` and `pnpm dev` in `web/`.
 - Frontend checks: `pnpm lint` and `pnpm format:check`; apply fixes with `pnpm lint:fix` and `pnpm format`.
-- No frontend test scripts are currently configured.
+- Frontend tests: run `pnpm test`, `pnpm test:e2e`, and `pnpm test:e2e:full` in `web/`; the full-stack runner starts an isolated Aspire app and database.
 
 ## Architecture
 
@@ -21,6 +21,13 @@
 - Database configuration and migration conventions are documented in `docs/database.md`.
 - `web/` is the Nuxt application; app-level UI lives under `web/app/`. Aspire manages its Vite process when running the AppHost.
 - `bruno/` contains a separate Bruno collection for Steam Web API requests. Its environment declares the Steam API key and Steam ID as secret variables; do not put their values in collection files.
+
+## Frontend conventions
+
+- Use the generated `useApi` composable for frontend API calls, not the raw `$api` client. API calls are browser-only; disable server execution.
+- Group related form values and errors in reactive objects. Give destructured API bindings operation-specific names.
+- Reuse generated OpenAPI problem-detail types and the guards in `web/app/utils/problemDetails.ts` when handling API errors. Render multiple messages for a field separately with `FormFieldErrors`.
+- Centralize shared state and navigation decisions in reusable composables instead of duplicating them across pages and middleware.
 
 ## API endpoint and application structure
 
@@ -59,6 +66,7 @@
 - Use TUnit assertions and attributes such as `[Test]`, `[Arguments(...)]`, `[Before(Test)]`, and `[After(Test)]`.
 - Add focused tests for endpoint behavior and handler behavior. Integration tests should cover success and relevant failure responses; handler tests should cover state changes and result/error mapping.
 - Reuse `MatchesProblemDetails` and `MatchesValidationProblemDetails` for problem responses.
+- Keep state-changing full-stack tests isolated from existing app instances and data; use the isolated frontend runner rather than targeting a running app.
 
 ## Repository-specific conventions
 
@@ -66,5 +74,5 @@
 - .NET targets version specified in `api/global.json`, enables nullable reference types and implicit usings, and treats compiler/analyzer warnings as errors. Keep package versions centralized in `api/Directory.Packages.props` and preserve projects' NuGet lock files when changing dependencies.
 - Follow existing C# formatting and organization. Format C# with CSharpier; do not hand-format generated EF migration files.
 - Follow EF Core code-first conventions in `docs/database.md`. Generate migrations for model changes and run migrations during API startup.
-- Use pnpm for the web workspace (`web/pnpm-lock.yaml`). `web/README.md` contains generic Nuxt alternatives, but this repository's actual workspace and hooks use pnpm.
+- Use pnpm for the web workspace (`web/pnpm-lock.yaml`).
 - The pre-commit hook runs CSharpier on `api/`, then Prettier and ESLint with fixes on `web/`. Hook tasks are in `.husky/task-runner.json`; local hook installation is documented in the root `README.md`.

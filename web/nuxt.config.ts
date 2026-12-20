@@ -12,7 +12,8 @@ if (!existsSync(fileURLToPath(new URL(apiSchema, import.meta.url)))) {
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
-  modules: ["@nuxt/eslint", "nuxt-open-fetch"],
+  modules: ["@nuxt/eslint", "@nuxt/ui", "nuxt-open-fetch"],
+  css: ["~/assets/css/main.css"],
   openFetch: {
     clients: {
       api: {

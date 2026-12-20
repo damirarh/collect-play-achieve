@@ -1,6 +1,45 @@
+<script setup lang="ts">
+const { status, destination } = useInitStatus();
+const {
+  execute: fetchStatus,
+  data: statusResponse,
+  error: statusError,
+} = useApi("/init/status", {
+  immediate: false,
+  server: false,
+  watch: false,
+  retry: 0,
+});
+
+async function checkStatus() {
+  status.value = "loading";
+  await fetchStatus();
+  if (
+    statusError.value ||
+    typeof statusResponse.value?.registrationAvailable !== "boolean"
+  ) {
+    status.value = "error";
+    return;
+  }
+  status.value = statusResponse.value.registrationAvailable
+    ? "available"
+    : "unavailable";
+  if (destination.value) {
+    await navigateTo(destination.value, { replace: true });
+  }
+}
+
+onMounted(checkStatus);
+</script>
+
 <template>
-  <div>
+  <UApp>
     <NuxtRouteAnnouncer />
-    <NuxtWelcome />
-  </div>
+    <p v-if="status === 'loading'">Loading...</p>
+    <div v-else-if="status === 'error'">
+      <p>Application not available</p>
+      <UButton @click="checkStatus">Retry</UButton>
+    </div>
+    <NuxtPage v-else />
+  </UApp>
 </template>

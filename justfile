@@ -46,3 +46,14 @@ lint-web:
 
 # lints all code
 lint: lint-openapi lint-web
+
+# runs API tests
+test-api:
+    cd api && dotnet test --project CollectPlayAchieve.Api.Tests
+
+# runs web tests
+test-web:
+    cd web && pnpm test && pnpm test:e2e && pnpm test:e2e:full
+
+# runs all tests
+test: test-api test-web

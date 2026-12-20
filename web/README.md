@@ -4,20 +4,10 @@ Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduct
 
 ## Setup
 
-Make sure to install dependencies:
+Use the Node version in `.node-version` and install dependencies with pnpm:
 
 ```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+pnpm install --frozen-lockfile
 ```
 
 ## Development Server
@@ -25,17 +15,7 @@ bun install
 Start the development server on `http://localhost:3000`:
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
 pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
 ## Production
@@ -43,33 +23,13 @@ bun run dev
 Build the application for production:
 
 ```bash
-# npm
-npm run build
-
-# pnpm
 pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
 ```
 
 Locally preview production build:
 
 ```bash
-# npm
-npm run preview
-
-# pnpm
 pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
@@ -79,14 +39,12 @@ Check out the [deployment documentation](https://nuxt.com/docs/getting-started/d
 Format files:
 
 ```bash
-# pnpm
 pnpm format
 ```
 
 Check formatting without changing files:
 
 ```bash
-# pnpm
 pnpm format:check
 ```
 
@@ -95,13 +53,32 @@ pnpm format:check
 Run lint checks:
 
 ```bash
-# pnpm
 pnpm lint
 ```
 
 Run lint with automatic fixes:
 
 ```bash
-# pnpm
 pnpm lint:fix
 ```
+
+## Testing
+
+Run Nuxt runtime tests and mocked browser tests:
+
+```bash
+pnpm test
+pnpm exec playwright install chromium # first run, if Chromium is missing
+pnpm test:e2e
+```
+
+Run the full-stack browser test with the Aspire CLI installed:
+
+```bash
+pnpm test:e2e:full
+```
+
+The runner starts an isolated AppHost with a temporary database, verifies its
+gateway, runs the test, and stops the AppHost and removes the database. It
+refuses to run if this AppHost is already running. If startup cannot identify
+the AppHost or stopping fails, it preserves the temporary data and reports it.
