@@ -2,6 +2,7 @@ using System.Data;
 using System.Text.Json;
 using CollectPlayAchieve.Api.Data;
 using CollectPlayAchieve.Api.Infrastructure;
+using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -97,5 +98,15 @@ internal class RegisterFirstUserCommandHandler(
         return validationErrors.Count == 0
             ? throw new IdentityException("Failed to create the initial user.", errors)
             : Result.Failure(Error.Common.ValidationFailed(validationErrors));
+    }
+}
+
+internal sealed class RegisterFirstUserCommandValidator
+    : AbstractValidator<RegisterFirstUserCommand>
+{
+    public RegisterFirstUserCommandValidator()
+    {
+        RuleFor(command => command.Username).NotNull().WithMessage("Username is required.");
+        RuleFor(command => command.Password).NotNull().WithMessage("Password is required.");
     }
 }

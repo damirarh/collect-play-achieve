@@ -35,7 +35,7 @@
 - Endpoint classes are transport adapters. Register routes and thinly map HTTP parameters and `Result` values; do not place business logic in them.
 - Represent writes with `ICommand` or `ICommand<TResponse>` types and reads with `IQuery<TResponse>` types. Implement behavior in `ICommandHandler<...>` or `IQueryHandler<...>` classes in the feature folder.
 - Handlers, validators, and endpoint classes are discovered automatically by the Scrutor assembly scan in `Program.cs`.
-- Put each FluentValidation validator in a separate feature-local file, following the existing `*CommandValidator.cs` pattern.
+- Put each FluentValidation validator as a top-level type in the source file for its corresponding handler.
 - Keep `Program.cs` focused on host composition; put feature-specific service configuration in feature-local extensions.
 - Return `Result` or `Result<T>` from handlers. Keep HTTP status and `ProblemDetails` mapping in endpoint/result infrastructure.
 
