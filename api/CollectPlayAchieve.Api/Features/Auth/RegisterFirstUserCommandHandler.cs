@@ -15,7 +15,6 @@ internal class RegisterFirstUserCommandHandler(
     RoleManager<IdentityRole> roleManager
 ) : ICommandHandler<RegisterFirstUserCommand>
 {
-    private const string AdministratorRole = "Administrator";
     private static readonly string UsernameKey = JsonNamingPolicy.CamelCase.ConvertName(
         nameof(RegisterFirstUserCommand.Username)
     );
@@ -38,13 +37,15 @@ internal class RegisterFirstUserCommandHandler(
             return Result.Failure(Error.Registration.UserAlreadyExists);
         }
 
-        if (!await roleManager.RoleExistsAsync(AdministratorRole))
+        if (!await roleManager.RoleExistsAsync(AuthRoles.Administrator))
         {
-            var roleResult = await roleManager.CreateAsync(new IdentityRole(AdministratorRole));
+            var roleResult = await roleManager.CreateAsync(
+                new IdentityRole(AuthRoles.Administrator)
+            );
             if (!roleResult.Succeeded)
             {
                 throw new IdentityException(
-                    $"Failed to create the {AdministratorRole} role.",
+                    $"Failed to create the {AuthRoles.Administrator} role.",
                     roleResult.Errors
                 );
             }
@@ -57,11 +58,11 @@ internal class RegisterFirstUserCommandHandler(
             return MapCreateResult(createResult);
         }
 
-        var addToRoleResult = await userManager.AddToRoleAsync(user, AdministratorRole);
+        var addToRoleResult = await userManager.AddToRoleAsync(user, AuthRoles.Administrator);
         if (!addToRoleResult.Succeeded)
         {
             throw new IdentityException(
-                $"Failed to assign the initial user to the {AdministratorRole} role.",
+                $"Failed to assign the initial user to the {AuthRoles.Administrator} role.",
                 addToRoleResult.Errors
             );
         }

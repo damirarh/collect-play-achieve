@@ -22,6 +22,11 @@ test("direct login entry opens registration when available", async ({
   goto,
 }) => {
   let requests = 0;
+  let sessionRequests = 0;
+  await page.route("**/api/auth/me", (route) => {
+    sessionRequests++;
+    return route.fulfill({ status: 401 });
+  });
   await page.route("**/api/init/status", async (route) => {
     requests++;
     await route.fulfill({ json: { registrationAvailable: true } });
@@ -32,12 +37,14 @@ test("direct login entry opens registration when available", async ({
     page.getByRole("heading", { name: "Register administrator" }),
   ).toBeVisible();
   expect(requests).toBe(1);
+  expect(sessionRequests).toBe(0);
 });
 
 test("direct registration entry opens login when unavailable", async ({
   page,
   goto,
 }) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ status: 401 }));
   await page.route("**/api/init/status", (route) =>
     route.fulfill({ json: { registrationAvailable: false } }),
   );

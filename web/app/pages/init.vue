@@ -13,6 +13,7 @@ const errors = reactive<{
   general: "",
 });
 const { status } = useInitStatus();
+const { clear: clearSession } = useAuthSession();
 const { execute: registerAdmin, error: registrationError } = useApi(
   "/init/register",
   {
@@ -55,6 +56,7 @@ async function submit() {
     return;
   }
 
+  clearSession();
   status.value = "unavailable";
   try {
     await navigateTo("/login", { replace: true });

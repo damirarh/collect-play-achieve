@@ -16,6 +16,10 @@ registerEndpoint("/api/init/status", () => {
   return { registrationAvailable: available };
 });
 
+registerEndpoint("/api/auth/me", () => {
+  throw createError({ statusCode: 401 });
+});
+
 beforeEach(() => {
   available = true;
   failStatus = false;

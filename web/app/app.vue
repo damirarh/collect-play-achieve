@@ -1,5 +1,7 @@
 <script setup lang="ts">
 const { status, destination } = useInitStatus();
+const { status: authStatus, refresh: refreshSession } = useAuthSession();
+const route = useRoute();
 const {
   execute: fetchStatus,
   data: statusResponse,
@@ -24,8 +26,12 @@ async function checkStatus() {
   status.value = statusResponse.value.registrationAvailable
     ? "available"
     : "unavailable";
-  if (destination.value) {
-    await navigateTo(destination.value, { replace: true });
+  if (status.value === "unavailable") {
+    await refreshSession();
+  }
+  const target = destination(route.path);
+  if (target && target !== route.path) {
+    await navigateTo(target, { replace: true });
   }
 }
 
@@ -35,8 +41,16 @@ onMounted(checkStatus);
 <template>
   <UApp>
     <NuxtRouteAnnouncer />
-    <p v-if="status === 'loading'">Loading...</p>
-    <div v-else-if="status === 'error'">
+    <p
+      v-if="
+        status === 'loading' ||
+        (status === 'unavailable' &&
+          (authStatus === 'unknown' || authStatus === 'loading'))
+      "
+    >
+      Loading...
+    </p>
+    <div v-else-if="status === 'error' || authStatus === 'error'">
       <p>Application not available</p>
       <UButton @click="checkStatus">Retry</UButton>
     </div>

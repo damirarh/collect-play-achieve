@@ -41,7 +41,8 @@ Data-protection keys are stored in the application database; see
 - `POST /auth/login` - logs in a user with a username and password.
 - `POST /auth/logout` - logs out the current user.
 - `PUT /auth/password` - changes the current logged-in user's password.
-- `GET /auth/me` - returns the current logged-in user's information.
+- `GET /auth/me` - requires authentication; returns `username` and
+  `isAdmin`. Returns 401 if the current user no longer exists.
 - `PUT /auth/me` - updates the current logged-in user's information.
 - `GET /auth/users` - returns a list of all users (requires `Administrator` role).
 - `POST /auth/users` - creates a new user (requires `Administrator` role).

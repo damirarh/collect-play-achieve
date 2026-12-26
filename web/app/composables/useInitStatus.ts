@@ -3,11 +3,19 @@ export function useInitStatus() {
     "init-status",
     () => "loading",
   );
-  const destination = computed(() => {
+  const { status: authStatus } = useAuthSession();
+
+  function destination(path: string) {
     if (status.value === "available") return "/init";
-    if (status.value === "unavailable") return "/login";
+    if (status.value !== "unavailable") return null;
+    if (authStatus.value === "signed-out") return "/login";
+    if (
+      authStatus.value === "signed-in" &&
+      (path === "/login" || path === "/init")
+    )
+      return "/";
     return null;
-  });
+  }
 
   return { status, destination };
 }

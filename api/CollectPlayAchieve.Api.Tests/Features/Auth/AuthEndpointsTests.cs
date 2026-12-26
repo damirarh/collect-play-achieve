@@ -1,7 +1,9 @@
 using System.Net;
+using System.Text.Json;
 using CollectPlayAchieve.Api.Data;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,6 +17,71 @@ internal sealed class AuthEndpointsTests : ApiTestBase
     private const string UserName = "admin";
     private const string SecureBaseAddress = "https://localhost";
     private const string CookieName = ".AspNetCore.Identity.Application";
+
+    [Test]
+    public async Task CurrentUser_RequiresAuthentication_AndReturnsAdministratorStatus()
+    {
+        using var client = Factory.CreateClient(SecureBaseAddress);
+        await Register(client);
+        using var anonymous = await client.GetAsync("/auth/me");
+        await Assert.That(anonymous.StatusCode).IsEqualTo(HttpStatusCode.Unauthorized);
+
+        using var login = await client.PostAsJsonAsync(
+            "/auth/login",
+            new { username = UserName, password = Password }
+        );
+        await Assert.That(login.StatusCode).IsEqualTo(HttpStatusCode.NoContent);
+
+        using var response = await client.GetAsync("/auth/me");
+        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.OK);
+        using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        await Assert.That(body.RootElement.GetProperty("username").GetString()).IsEqualTo(UserName);
+        await Assert.That(body.RootElement.GetProperty("isAdmin").GetBoolean()).IsTrue();
+
+        using var logout = await client.PostAsync("/auth/logout", null);
+        using var afterLogout = await client.GetAsync("/auth/me");
+        await Assert.That(afterLogout.StatusCode).IsEqualTo(HttpStatusCode.Unauthorized);
+    }
+
+    [Test]
+    public async Task CurrentUser_OrdinaryUser_IsNotAdministrator()
+    {
+        using var scope = Factory.Services.CreateScope();
+        var users = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+        var user = new IdentityUser { UserName = "player" };
+        await Assert.That((await users.CreateAsync(user, Password)).Succeeded).IsTrue();
+        using var client = Factory.CreateClient(SecureBaseAddress);
+        using var login = await client.PostAsJsonAsync(
+            "/auth/login",
+            new { username = "player", password = Password }
+        );
+        await Assert.That(login.StatusCode).IsEqualTo(HttpStatusCode.NoContent);
+
+        using var response = await client.GetAsync("/auth/me");
+        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.OK);
+        using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        await Assert.That(body.RootElement.GetProperty("isAdmin").GetBoolean()).IsFalse();
+    }
+
+    [Test]
+    public async Task CurrentUser_DeletedUser_ReturnsUnauthorized()
+    {
+        using var client = Factory.CreateClient(SecureBaseAddress);
+        await Register(client);
+        using var login = await client.PostAsJsonAsync(
+            "/auth/login",
+            new { username = UserName, password = Password }
+        );
+        await Assert.That(login.StatusCode).IsEqualTo(HttpStatusCode.NoContent);
+        using var scope = Factory.Services.CreateScope();
+        var users = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+        var user = await users.FindByNameAsync(UserName);
+        var deletion = await users.DeleteAsync(user!);
+        await Assert.That(deletion.Succeeded).IsTrue();
+
+        using var response = await client.GetAsync("/auth/me");
+        await Assert.That(response.StatusCode).IsEqualTo(HttpStatusCode.Unauthorized);
+    }
 
     [Test]
     public async Task LoginAndLogout_UsesPersistentCookie_AndRequiresAuthentication()

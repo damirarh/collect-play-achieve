@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Security.Claims;
 using CollectPlayAchieve.Api.Infrastructure;
 using JetBrains.Annotations;
 using Microsoft.AspNetCore.Mvc;
@@ -13,6 +14,19 @@ internal sealed class AuthEndpoints : IEndpoint
 
     public void MapEndpoint(IEndpointRouteBuilder builder)
     {
+        builder
+            .MapGet("/auth/me", GetCurrentUser)
+            .RequireAuthorization()
+            .WithName(nameof(GetCurrentUser))
+            .WithTags(Auth)
+            .WithSummary("Get the current user")
+            .WithDescription(
+                "Returns the authenticated user's identity and roles. Unexpected errors return a problem containing a traceId."
+            )
+            .Produces<CurrentUserResponse>()
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status500InternalServerError);
+
         builder
             .MapPost("/auth/login", Login)
             .WithName(nameof(Login))
@@ -40,6 +54,19 @@ internal sealed class AuthEndpoints : IEndpoint
             .Produces(StatusCodes.Status204NoContent)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status500InternalServerError);
+    }
+
+    private static async Task<IResult> GetCurrentUser(
+        ClaimsPrincipal user,
+        IQueryHandler<CurrentUserQuery, CurrentUserResponse> handler,
+        CancellationToken cancellationToken
+    )
+    {
+        var result = await handler.Handle(
+            new CurrentUserQuery(user.FindFirstValue(ClaimTypes.NameIdentifier)),
+            cancellationToken
+        );
+        return result.IsSuccess ? TypedResults.Ok(result.Value) : result.ToProblemDetails();
     }
 
     private static async Task<IResult> Login(
