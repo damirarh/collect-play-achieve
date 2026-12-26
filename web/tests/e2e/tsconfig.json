@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "incremental": true,
+    "tsBuildInfoFile": "../../.nuxt/cache/typecheck/e2e.tsbuildinfo"
+  },
+  "include": ["../../playwright.config.ts", "**/*.ts"]
+}
