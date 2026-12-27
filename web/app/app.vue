@@ -41,19 +41,25 @@ onMounted(checkStatus);
 <template>
   <UApp>
     <NuxtRouteAnnouncer />
-    <p
+    <main
       v-if="
         status === 'loading' ||
         (status === 'unavailable' &&
           (authStatus === 'unknown' || authStatus === 'loading'))
       "
+      class="flex min-h-dvh items-center justify-center px-4 py-8"
     >
-      Loading...
-    </p>
-    <div v-else-if="status === 'error' || authStatus === 'error'">
-      <p>Application not available</p>
-      <UButton @click="checkStatus">Retry</UButton>
-    </div>
+      <p>Loading...</p>
+    </main>
+    <main
+      v-else-if="status === 'error' || authStatus === 'error'"
+      class="flex min-h-dvh items-center justify-center px-4 py-8"
+    >
+      <div class="space-y-4 text-center">
+        <p>Application not available</p>
+        <UButton @click="checkStatus">Retry</UButton>
+      </div>
+    </main>
     <NuxtPage v-else />
   </UApp>
 </template>
