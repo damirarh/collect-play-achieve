@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter">
+  <style>
+    .c { stroke: #d85a59; }
+    .p { stroke: #7854c8; }
+    .a { stroke: #278e59; }
+    @media (prefers-color-scheme: dark) {
+      .c { stroke: #ff8985; }
+      .p { stroke: #bca0ff; }
+      .a { stroke: #68d99a; }
+    }
+  </style>
+  <path class="c" d="M88 8H8V92H88"/>
+  <path class="p" d="M25 75V25H71V44H25"/>
+  <path class="a" d="M54 75V56H71V75M54 66H71"/>
+</svg>

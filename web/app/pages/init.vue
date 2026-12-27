@@ -1,4 +1,6 @@
 <script setup lang="ts">
+useHead({ title: "Register administrator" });
+
 const form = reactive({ username: "", password: "", confirmation: "" });
 const submitting = ref(false);
 const errors = reactive<{
@@ -68,53 +70,56 @@ async function submit() {
 
 <template>
   <main class="flex min-h-dvh items-center justify-center px-4 py-8">
-    <UPageCard class="w-full max-w-md">
-      <h1 class="text-2xl font-semibold">Register administrator</h1>
-      <form class="w-full space-y-4" @submit.prevent="submit">
-        <UFormField
-          label="Username"
-          name="username"
-          :error="!!errors.username.length"
-        >
-          <UInput
-            v-model="form.username"
-            class="w-full"
-            autocomplete="username"
-          />
-          <template v-if="errors.username.length" #error>
-            <FormFieldErrors :messages="errors.username" />
-          </template>
-        </UFormField>
-        <UFormField
-          label="Password"
-          name="password"
-          :error="!!errors.password.length"
-        >
-          <UInput
-            v-model="form.password"
-            class="w-full"
-            type="password"
-            autocomplete="new-password"
-          />
-          <template v-if="errors.password.length" #error>
-            <FormFieldErrors :messages="errors.password" />
-          </template>
-        </UFormField>
-        <UFormField
-          label="Confirm password"
-          name="confirmation"
-          :error="errors.confirmation"
-        >
-          <UInput
-            v-model="form.confirmation"
-            class="w-full"
-            type="password"
-            autocomplete="new-password"
-          />
-        </UFormField>
-        <p v-if="errors.general" role="alert">{{ errors.general }}</p>
-        <UButton type="submit" :loading="submitting"> Register </UButton>
-      </form>
-    </UPageCard>
+    <div class="w-full max-w-md space-y-6">
+      <AppBrand />
+      <UPageCard class="w-full">
+        <h1 class="text-2xl font-semibold">Register administrator</h1>
+        <form class="w-full space-y-4" @submit.prevent="submit">
+          <UFormField
+            label="Username"
+            name="username"
+            :error="!!errors.username.length"
+          >
+            <UInput
+              v-model="form.username"
+              class="w-full"
+              autocomplete="username"
+            />
+            <template v-if="errors.username.length" #error>
+              <FormFieldErrors :messages="errors.username" />
+            </template>
+          </UFormField>
+          <UFormField
+            label="Password"
+            name="password"
+            :error="!!errors.password.length"
+          >
+            <UInput
+              v-model="form.password"
+              class="w-full"
+              type="password"
+              autocomplete="new-password"
+            />
+            <template v-if="errors.password.length" #error>
+              <FormFieldErrors :messages="errors.password" />
+            </template>
+          </UFormField>
+          <UFormField
+            label="Confirm password"
+            name="confirmation"
+            :error="errors.confirmation"
+          >
+            <UInput
+              v-model="form.confirmation"
+              class="w-full"
+              type="password"
+              autocomplete="new-password"
+            />
+          </UFormField>
+          <p v-if="errors.general" role="alert">{{ errors.general }}</p>
+          <UButton type="submit" :loading="submitting"> Register </UButton>
+        </form>
+      </UPageCard>
+    </div>
   </main>
 </template>

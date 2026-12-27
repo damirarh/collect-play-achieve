@@ -13,6 +13,7 @@ test.describe("server rendering", () => {
     });
     await goto("/", { waitUntil: "load" });
     await expect(page.getByText("Loading...")).toBeVisible();
+    await expect(page).toHaveTitle("Collect Play Achieve");
     expect(statusRequests).toBe(0);
   });
 });
@@ -63,8 +64,12 @@ test("failed status checks can be retried", async ({ page, goto }) => {
   });
   await goto("/", { waitUntil: "hydration" });
   await expect(page.getByText("Application not available")).toBeVisible();
+  await expect(page).toHaveTitle("Collect Play Achieve");
   await page.getByRole("button", { name: "Retry" }).click();
   await expect(page).toHaveURL(/\/init$/);
+  await expect(page).toHaveTitle(
+    "Register administrator • Collect Play Achieve",
+  );
   expect(requests).toBe(2);
 });
 

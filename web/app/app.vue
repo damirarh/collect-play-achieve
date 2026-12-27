@@ -1,4 +1,11 @@
 <script setup lang="ts">
+useHead({
+  titleTemplate: (title) =>
+    title && title !== "Collect Play Achieve"
+      ? `${title} • Collect Play Achieve`
+      : "Collect Play Achieve",
+});
+
 const { status, destination } = useInitStatus();
 const { status: authStatus, refresh: refreshSession } = useAuthSession();
 const route = useRoute();

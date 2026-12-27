@@ -96,12 +96,24 @@ test("login and logout update the session", async ({ page, goto }) => {
     return route.fulfill({ status: 204 });
   });
   await goto("/", { waitUntil: "hydration" });
+  await expect(page).toHaveTitle("Login • Collect Play Achieve");
   await page.getByLabel("Username").fill("admin");
   await page.getByLabel("Password", { exact: true }).fill("Password123!");
   await page.getByRole("button", { name: "Login" }).click();
   await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveTitle("Home • Collect Play Achieve");
   await page.getByRole("button", { name: "Logout" }).click();
   await expect(page).toHaveURL(/\/login$/);
+  await expect(page).toHaveTitle("Login • Collect Play Achieve");
+});
+
+test("nonexistent page retains the application name in its title", async ({
+  page,
+  goto,
+}) => {
+  await page.route("**/api/auth/me", (route) => route.fulfill({ json: user }));
+  await goto("/nonexistent", { waitUntil: "hydration" });
+  await expect(page).toHaveTitle(/Collect Play Achieve/);
 });
 
 test("login displays validation and general failures without losing input", async ({

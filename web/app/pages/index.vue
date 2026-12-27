@@ -1,4 +1,6 @@
 <script setup lang="ts">
+useHead({ title: "Home" });
+
 const { clear: clearSession } = useAuthSession();
 const submitting = ref(false);
 const error = ref("");
