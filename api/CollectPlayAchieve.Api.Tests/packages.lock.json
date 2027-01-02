@@ -14,53 +14,53 @@
       },
       "JsonAssertions.TUnit": {
         "type": "Direct",
-        "requested": "[0.11.1, )",
-        "resolved": "0.11.1",
-        "contentHash": "3zaeKkHiej4xmg44+9JUubVJS1iQTuD3DGEudsNYPkOGh5eJkjGS39qZbE2ndf+XUPCdaviW4pkoUYMGYdo+Xg==",
+        "requested": "[0.12.0, )",
+        "resolved": "0.12.0",
+        "contentHash": "etodOPH2LUc+bNaBPs7H4PI/eM+uO0T07RuvCmicj9Dm1a0hiiyfos0xINzc548xLlxRVXEU6gzQL9PTTXVf7g==",
         "dependencies": {
-          "TUnit.Assertions": "1.92.1",
-          "TUnit.Core": "1.92.1"
+          "TUnit.Assertions": "1.95.10",
+          "TUnit.Core": "1.95.10"
         }
       },
       "TUnit": {
         "type": "Direct",
-        "requested": "[1.95.5, )",
-        "resolved": "1.95.5",
-        "contentHash": "E3CZwNQ2+Ee5KT3PukJzelx7inOrqgxdyUbp+Q21W+qvEGMGzfEeH/y0C6qNnbcXDFA999gBblkEDVGuW+aLhg==",
+        "requested": "[1.96.0, )",
+        "resolved": "1.96.0",
+        "contentHash": "xfuS8s76YfjD6b2c80kru42st9chbe9c86MJHVR3auxNb1ZrhiA1KtwoeidiD9FulEPjqR77PMdX/IMREhGjDQ==",
         "dependencies": {
           "Microsoft.Testing.Extensions.CodeCoverage": "18.12.0",
           "Microsoft.Testing.Extensions.Telemetry": "2.5.3",
           "Microsoft.Testing.Extensions.TrxReport": "2.5.3",
-          "TUnit.Assertions": "1.95.5",
-          "TUnit.Engine": "1.95.5"
+          "TUnit.Assertions": "1.96.0",
+          "TUnit.Engine": "1.96.0"
         }
       },
       "TUnit.AspNetCore": {
         "type": "Direct",
-        "requested": "[1.95.5, )",
-        "resolved": "1.95.5",
-        "contentHash": "FyH/T7PDJToAaSq4ETfmRbxqfLKRcbzWerf+Vz0DvOArJtRoKTbUfjOLS5wcb4v6g3z7TgJGXeYY+hDlULqrzw==",
+        "requested": "[1.96.0, )",
+        "resolved": "1.96.0",
+        "contentHash": "8uSt7ZD7M6ZD9RWdJ0Fhyd9xSdIIbnS1Fy2cGHmubWdZKGlTduiqJFItDSsoaAPHBPMRlta1JCvANJ29BmBmxg==",
         "dependencies": {
-          "TUnit": "1.95.5",
-          "TUnit.AspNetCore.Core": "1.95.5"
+          "TUnit": "1.96.0",
+          "TUnit.AspNetCore.Core": "1.96.0"
         }
       },
       "TUnit.Mocks": {
         "type": "Direct",
-        "requested": "[1.95.5, )",
-        "resolved": "1.95.5",
-        "contentHash": "Eo6wo2afxfTkFB5T/+KqPab6B/AygqD79bucpVoJaB+RcRKvnl8mrc8SjZb7OEqHiW7U4vrPoVYcdhS7X0HOoA==",
+        "requested": "[1.96.0, )",
+        "resolved": "1.96.0",
+        "contentHash": "IQ2oKxIKGBLLbaKHglPXKpe8QIo7LK6kZM+uFScaneGQBb20JmBvTU9xFGe0/hLj8C774TMDhKSZnW3ToqVFXw==",
         "dependencies": {
-          "TUnit.Core": "1.95.5"
+          "TUnit.Core": "1.96.0"
         }
       },
       "TUnit.Mocks.Logging": {
         "type": "Direct",
-        "requested": "[1.95.5, )",
-        "resolved": "1.95.5",
-        "contentHash": "MHLxQnQh9a7dp4Kyw3OUFdapC9JSVIIPoCYvPObv2tYdcsdHMVyoumwihqCfb052lf3j11JU9RsRCIw5vChPyA==",
+        "requested": "[1.96.0, )",
+        "resolved": "1.96.0",
+        "contentHash": "J4MMhLuFZ/VmoXEzF5Y86/xwVlL9WOe8874yJ+PdHuklX22jExUSEY3s7/vqio0klSYuUKAgvu13ljiw2NN5oA==",
         "dependencies": {
-          "TUnit.Mocks": "1.95.5"
+          "TUnit.Mocks": "1.96.0"
         }
       },
       "JetBrains.Profiler.Api": {
@@ -554,56 +554,56 @@
       },
       "TUnit.AspNetCore.Core": {
         "type": "Transitive",
-        "resolved": "1.95.5",
-        "contentHash": "jtO9rkhVs/pcIQRKa/yoQo35+q8lHULfOf+bW+3LBV17npgXahH4eq00+NYxsJwgIdGlkVajP/M21pwD61rlEw==",
+        "resolved": "1.96.0",
+        "contentHash": "rIvnda3NYGEamUebGKuz05seBexEVQYvWenrborcNgS9DGx48SEUz+I4KAKAQsQutd7mZsjAYH4i2AXBM0/+jw==",
         "dependencies": {
           "Microsoft.AspNetCore.Mvc.Testing": "11.0.1",
           "OpenTelemetry.Extensions.Hosting": "1.22.0",
           "OpenTelemetry.Instrumentation.AspNetCore": "1.22.0",
           "OpenTelemetry.Instrumentation.Http": "1.22.0",
-          "TUnit.Core": "1.95.5",
-          "TUnit.Logging.Microsoft": "1.95.5",
-          "TUnit.OpenTelemetry": "1.95.5"
+          "TUnit.Core": "1.96.0",
+          "TUnit.Logging.Microsoft": "1.96.0",
+          "TUnit.OpenTelemetry": "1.96.0"
         }
       },
       "TUnit.Assertions": {
         "type": "Transitive",
-        "resolved": "1.95.5",
-        "contentHash": "pX1outTgi+vNxBq3YFjW1jty+DSL3MvMfY/N3RAAiu22pukCEZO8rOFl6QzSOK7G0F6OxZucLCidWCyZclBNAw=="
+        "resolved": "1.96.0",
+        "contentHash": "wtpmi1uvO6kUCJTuLlv3kPbrKmAKSKL+CfJS2E2FvezhqBqfTz/7yhgECXwmP2v0s9E2t5OQHhU3ldjCCHZwow=="
       },
       "TUnit.Core": {
         "type": "Transitive",
-        "resolved": "1.95.5",
-        "contentHash": "gJXzo6qa99JaBu5VU0FIYSinEuw11zH+mgS0r/epRTNF6lf2I2Jd6fVWMFgqx8W+7Vyi3FMfV0+5gKGAGdHbzw=="
+        "resolved": "1.96.0",
+        "contentHash": "hPyC096fcOc5Et+3qgvQ+MoWXAj1/6w/dUdQX+nKCOgUVZUedvWrrGswRssxtXAiu/WPaZQlrFF0oghhx44IWg=="
       },
       "TUnit.Engine": {
         "type": "Transitive",
-        "resolved": "1.95.5",
-        "contentHash": "x4rUppwdLYtK+AS/XATpxv5U8dC+1oQWne38lftyL0sTuT/oFZKuDq3onvV4ToHOUBsCOrVuvSQB+OUeUVwE6A==",
+        "resolved": "1.96.0",
+        "contentHash": "sb8llQ39ylgnMxOwcQlCnD/aDMZJNPUi4qJu7tTkE/Zm9qM2XnNDERFGlu8naGFTi6SSRJHUcibgmtwBcvQyxA==",
         "dependencies": {
           "Microsoft.Testing.Extensions.TrxReport.Abstractions": "2.5.3",
           "Microsoft.Testing.Platform": "2.5.3",
           "Microsoft.Testing.Platform.MSBuild": "2.5.3",
-          "TUnit.Core": "1.95.5"
+          "TUnit.Core": "1.96.0"
         }
       },
       "TUnit.Logging.Microsoft": {
         "type": "Transitive",
-        "resolved": "1.95.5",
-        "contentHash": "yB9INrlzPSi2N4KG0YJC/RPiQL9rWwNUiHvQUr5THBptsy64E4h11vNFQ4jkSOy8RHosKaTZHpetyFZZarUdVQ==",
+        "resolved": "1.96.0",
+        "contentHash": "r6MsTr7cz0Xh84rI4bQbauYWl7/cammC6oqWEvNMQ/tdaHBgbP2PLwAldjKv8g5RmBQXG2BgguhaLsS7wTEJ4g==",
         "dependencies": {
           "Microsoft.Extensions.Logging": "11.0.1",
-          "TUnit.Core": "1.95.5"
+          "TUnit.Core": "1.96.0"
         }
       },
       "TUnit.OpenTelemetry": {
         "type": "Transitive",
-        "resolved": "1.95.5",
-        "contentHash": "Wv1ebZERgMDiHzGJlSnPW01HPnH/3/5BNQ164tTA9ByF6KUKXoycjPQmA3XOlqUsDDHTXgCYMxQ0Vv7VPJcVEw==",
+        "resolved": "1.96.0",
+        "contentHash": "idKhO1tEslpyg8a6UQMwD5IB+ggWwtsnU2LEw1yNyMXJlal6+gnXiaU4b81bVRVIU8UdJN67b1YgJW0aq4yC/A==",
         "dependencies": {
           "OpenTelemetry": "1.22.0",
           "OpenTelemetry.Exporter.OpenTelemetryProtocol": "1.22.0",
-          "TUnit.Core": "1.95.5"
+          "TUnit.Core": "1.96.0"
         }
       },
       "collectplayachieve.api": {
