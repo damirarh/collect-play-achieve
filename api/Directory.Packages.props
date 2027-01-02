@@ -26,5 +26,6 @@
     <PackageVersion Include="TUnit.Mocks" Version="1.95.5" />
     <PackageVersion Include="TUnit.Mocks.Logging" Version="1.95.5" />
     <PackageVersion Include="JetBrains.dotCover.Framework" Version="1.0.2" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 </Project>
