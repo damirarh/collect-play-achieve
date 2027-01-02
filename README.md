@@ -85,7 +85,10 @@ Inside the sandbox, from the repository root:
 dotnet tool restore
 dotnet build api/CollectPlayAchieve.slnx
 CI=true pnpm --dir web install --frozen-lockfile
+pnpm --dir web exec playwright install chromium
 (cd api && dotnet test --project CollectPlayAchieve.Api.Tests)
+pnpm --dir web test:e2e
+pnpm --dir web test:e2e:full
 dotnet csharpier check ./api
 pnpm --dir web lint
 pnpm --dir web format:check
@@ -96,6 +99,9 @@ Workspace edits and frontend dependencies are shared with the host. .NET build
 artifacts stay under the sandbox's `/home/agent/.cache/collect-play-achieve/artifacts`
 to avoid sharing stale `bin`/`obj` files between host and sandbox builds.
 pnpm's store stays under `/home/agent/.cache/pnpm/store`.
+Playwright's project-matched Chromium stays under `/home/agent/.cache/ms-playwright`.
+The full-stack browser tests start their own isolated Aspire app and data;
+stop any existing instance of this AppHost before running them.
 `CI=true` lets pnpm reinstall dependencies without a terminal prompt when its
 host and sandbox stores differ. Git hook installation is intentionally manual
 because it changes the host-mounted Git repository.

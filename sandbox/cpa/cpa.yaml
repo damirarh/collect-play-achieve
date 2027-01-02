@@ -35,6 +35,9 @@ capabilities:
           - api.nuget.org
           - "*.nuget.org"
           - registry.npmjs.org
+          - cdn.playwright.dev
+          - storage.googleapis.com
+          - playwright.download.prss.microsoft.com
           - nodejs.org
           - github.com
           - api.github.com

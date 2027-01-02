@@ -6,6 +6,10 @@ Docker socket or copy host credentials into the sandbox.
 
 From the repository root, restore local tools with `dotnet tool restore`.
 Install frontend dependencies with `CI=true pnpm --dir web install --frozen-lockfile`.
+Install the project's Chromium browser with `pnpm --dir web exec playwright install chromium`.
+Run the mocked and isolated full-stack browser tests with
+`pnpm --dir web test:e2e` and `pnpm --dir web test:e2e:full`, respectively.
+Stop any existing instance of this AppHost before running the full-stack suite.
 Do not automatically install Git hooks: this workspace is shared with the host.
 
 Start the full app with
