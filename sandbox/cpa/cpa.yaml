@@ -10,15 +10,15 @@ args:
     pattern: '^[0-9]+\.[0-9]+$'
     buildArg: DOTNET_CHANNEL
   node_version:
-    default: "26.13.0"
+    default: "26.15.1"
     pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
     buildArg: NODE_VERSION
   pnpm_version:
-    default: "10.34.9"
+    default: "12.29.0"
     pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
     buildArg: PNPM_VERSION
   aspire_version:
-    default: "17.0.0"
+    default: "17.0.2"
     pattern: '^[0-9]+\.[0-9]+\.[0-9]+$'
     buildArg: ASPIRE_VERSION
 
